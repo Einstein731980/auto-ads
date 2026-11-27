@@ -1,0 +1,13 @@
+import { NextResponse } from "next/server";
+import { findUserByEmail, verifyPassword } from "@/lib/users";
+import { startSession } from "@/lib/session";
+
+export async function POST(req: Request) {
+  const { email, password } = await req.json().catch(() => ({}));
+  const user = email ? await findUserByEmail(String(email)) : null;
+  if (!user || !(await verifyPassword(String(password ?? ""), user.passwordHash))) {
+    return NextResponse.json({ error: "E-mail ou mot de passe incorrect." }, { status: 401 });
+  }
+  await startSession(user.email);
+  return NextResponse.json({ ok: true, next: user.business ? "/espace" : "/espace/demarrage" });
+}
