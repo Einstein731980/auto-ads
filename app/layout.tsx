@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Doto } from "next/font/google";
 import { getLang, getTheme } from "@/lib/prefs";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jet = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet" });
+const doto = Doto({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-doto" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [lang, theme] = await Promise.all([getLang(), getTheme()]);
   return (
-    <html lang={lang} data-theme={theme} className={`${inter.variable} ${jet.variable}`}>
+    <html lang={lang} data-theme={theme} className={`${inter.variable} ${jet.variable} ${doto.variable}`}>
       <body>{children}</body>
     </html>
   );

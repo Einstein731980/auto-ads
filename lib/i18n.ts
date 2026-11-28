@@ -18,6 +18,16 @@ const fr = {
     ctaSignup: "Créer mon compte gratuitement", ctaOpen: "Ouvrir mon espace", ctaHow: "Voir comment ça marche",
     meta: [["5", "agents spécialisés"], ["1", "coordinateur"], ["7h00", "rapport quotidien"], ["0 €", "dépensé sans votre accord"]],
     previewTag: "Aperçu de l'espace client · données de démonstration",
+    board: {
+      active: "actif",
+      aria: "Réseau des agents autour du coordinateur",
+      cards: {
+        strategie: { stats: [["Audiences", "12"], ["Angles", "8"], ["Budget/j", "40€"]], lines: [["Similaires acheteurs 1 %", "91"], ["Visiteurs du site", "88"]] },
+        creas: { stats: [["Idées", "18"], ["Brouillons", "9"], ["Validées", "6"]], lines: [["Vidéo 9:16", "CTR 2,8 %"], ["Carrousel", "CTR 2,1 %"]] },
+        optimisation: { stats: [["Annonces", "24"], ["Coupées", "6"], ["ROAS", "3,4"]], lines: [["Pause : image 1:1", "-12 €/j"], ["Hausse : vidéo 9:16", "+20 %"]] },
+        tunnel: { stats: [["Visites", "1,2k"], ["Panier", "6,1%"], ["Achat", "2,3%"]], lines: [["Pixel page merci", "à corriger"], ["Vitesse mobile", "OK"]] },
+      } as Record<"strategie" | "creas" | "optimisation" | "tunnel", { stats: [string, string][]; lines: [string, string][] }>,
+    },
     how: { eyebrow: "Fonctionnement", title: "Trois étapes, ensuite les agents prennent le relais.", sub: "Vous ne donnez jamais vos mots de passe. Les comptes publicitaires se connectent par les accès officiels de Meta et Google, et vous pouvez les retirer à tout moment.",
       steps: [["Créez votre compte", "Un e-mail et un mot de passe. Votre espace est prêt en dix secondes."], ["Briefez votre équipe", "Votre offre, vos clients, vos pays, votre objectif et votre budget mensuel maximum. Puis connectez Meta et Google."], ["Les agents travaillent", "Ils préparent les annonces, lancent après votre feu vert, optimisent chaque jour et vous rendent compte chaque matin."]] },
     team: { eyebrow: "L'équipe", title: "Une équipe d'agents, un seul cerveau.", sub: "Chaque agent a un métier. Ils partagent les mêmes données et se passent le travail. Au centre, le coordinateur arbitre et vous tient informé.", center: "Le coordinateur", centerSub: "pour votre entreprise", hint: "Survolez ou touchez un agent pour voir ce qu'il fait." },
@@ -88,6 +98,16 @@ const en: Dict = {
     ctaSignup: "Create my free account", ctaOpen: "Open my workspace", ctaHow: "See how it works",
     meta: [["5", "specialist agents"], ["1", "coordinator"], ["7:00", "daily report"], ["€0", "spent without your OK"]],
     previewTag: "Client workspace preview · demo data",
+    board: {
+      active: "active",
+      aria: "Agent network around the coordinator",
+      cards: {
+        strategie: { stats: [["Audiences", "12"], ["Angles", "8"], ["Budget/day", "€40"]], lines: [["Lookalike buyers 1%", "91"], ["Site visitors", "88"]] },
+        creas: { stats: [["Ideas", "18"], ["Drafts", "9"], ["Approved", "6"]], lines: [["Video 9:16", "CTR 2.8%"], ["Carousel", "CTR 2.1%"]] },
+        optimisation: { stats: [["Ads", "24"], ["Paused", "6"], ["ROAS", "3.4"]], lines: [["Pause: image 1:1", "-€12/day"], ["Boost: video 9:16", "+20%"]] },
+        tunnel: { stats: [["Visits", "1.2k"], ["Cart", "6.1%"], ["Purchase", "2.3%"]], lines: [["Thank-you page pixel", "to fix"], ["Mobile speed", "OK"]] },
+      },
+    },
     how: { eyebrow: "How it works", title: "Three steps, then the agents take over.", sub: "You never share your passwords. Ad accounts connect through Meta's and Google's official access, and you can revoke it at any time.",
       steps: [["Create your account", "An email and a password. Your workspace is ready in ten seconds."], ["Brief your team", "Your offer, customers, countries, goal and maximum monthly budget. Then connect Meta and Google."], ["The agents get to work", "They prepare the ads, launch after your go-ahead, optimize daily and report back every morning."]] },
     team: { eyebrow: "The team", title: "A team of agents, one shared brain.", sub: "Each agent has one job. They share the same data and hand work to each other. In the middle, the coordinator sets priorities and keeps you posted.", center: "The coordinator", centerSub: "for your business", hint: "Hover or tap an agent to see what it does." },

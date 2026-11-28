@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { AgentHub } from "@/components/AgentHub";
-import { DashNetwork } from "@/components/DashNetwork";
+import { AgentBoard } from "@/components/AgentBoard";
 import { Icon } from "@/components/Icon";
-import { Spark } from "@/components/Spark";
 import { currentUser } from "@/lib/session";
 import { getDict } from "@/lib/prefs";
 
@@ -31,19 +30,7 @@ export default async function Home() {
 
         <section className="wrap">
           <div className="panel glow preview">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12, marginBottom: 12 }}>
-              {t.dash.kpis.map(([k, unit, d], i) => (
-                <div className="panel kpi" key={k}>
-                  <span className="k">{k}</span>
-                  <span className="v">{["46", "18", "3,4", "2,55"][i]}{unit && <small style={{ fontSize: 16, marginLeft: 4 }}>{unit}</small>}</span>
-                  <Spark i={i} />
-                  <span className="d">{d}</span>
-                </div>
-              ))}
-            </div>
-            <div className="panel" style={{ padding: 10, display: "grid", placeItems: "center" }}>
-              <DashNetwork names={names} coordinator={t.agents.coordinateur.name} />
-            </div>
+            <AgentBoard board={h.board} names={names} coordinator={t.agents.coordinateur.name} />
           </div>
           <p className="preview-tag">{h.previewTag}</p>
         </section>
