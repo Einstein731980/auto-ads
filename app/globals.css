@@ -376,3 +376,16 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .ab { grid-template-columns: 1fr; }
   .ab-tile .v { font-size: 26px; }
 }
+
+/* Language dropdown */
+.lang-dd { position: relative; }
+.lang-btn { gap: 8px; color: var(--text); }
+.lang-btn .chev { color: var(--muted); transition: transform .2s; }
+.lang-btn .chev.up { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; list-style: none; margin: 0; padding: 6px; min-width: 168px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--panel-solid); box-shadow: var(--shadow); animation: lang-in .15s ease-out; }
+@keyframes lang-in { from { opacity: 0; transform: translateY(-4px); } }
+.lang-menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.lang-menu button:hover { background: var(--panel-2); }
+.lang-menu button.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lang-menu b { font-family: var(--font-mono); font-size: 12px; color: var(--accent); width: 22px; }
+.lang-menu i { margin-left: auto; font-style: normal; color: var(--accent); }
